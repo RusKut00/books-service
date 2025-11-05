@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="'Редактирование: ' + ${client.fullName}">Редактирование клиента</title>
+    <style>
+        body{font-family:Arial,Helvetica,sans-serif;max-width:700px;margin:24px auto}
+        .row{display:flex;gap:12px;align-items:center;margin:8px 0}
+        a.button,button{padding:6px 10px;border:1px solid #888;background:#fafafa;cursor:pointer}
+        nav a{margin-right:10px}
+    </style>
+</head>
+<body>
+<nav>
+    <a href="/books">Книги</a>
+    <a href="/clients">Клиенты</a>
+    <a href="/reading">Выдача</a>
+</nav>
+
+<h2>Редактирование клиента</h2>
+
+<form th:action="@{'/clients/' + ${client.id}}" method="post">
+    <div class="row">
+        <label style="width:160px;">ФИО</label>
+        <input name="fullName" th:value="${client.fullName}" required/>
+    </div>
+    <div class="row">
+        <label style="width:160px;">Дата рождения</label>
+        <input name="birthDate" type="date"
+               th:value="${client.birthDate != null ? #temporals.format(client.birthDate, 'yyyy-MM-dd') : ''}"/>
+    </div>
+    <button type="submit">Сохранить</button>
+    <a class="button" href="/clients">Отмена</a>
+</form>
+</body>
+</html>

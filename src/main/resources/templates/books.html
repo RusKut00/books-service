@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Книги</title>
+    <style>
+        body{font-family:Arial,Helvetica,sans-serif;max-width:900px;margin:24px auto}
+        table{border-collapse:collapse;width:100%} th,td{border:1px solid #ddd;padding:8px}
+        th{background:#f2f2f2;text-align:left}
+        .row{display:flex;gap:12px;align-items:center;margin:8px 0}
+        a.button,button{padding:6px 10px;border:1px solid #888;background:#fafafa;cursor:pointer}
+        nav a{margin-right:10px}
+    </style>
+</head>
+<body>
+<nav>
+    <a href="/books">Книги</a>
+    <a href="/clients">Клиенты</a>
+    <a href="/reading">Выдача</a>
+</nav>
+
+<h2>Список книг</h2>
+
+<table>
+    <tr>
+        <th>ID</th><th>Наименование</th><th>Автор</th><th>ISBN</th><th></th>
+    </tr>
+    <tr th:if="${#lists.isEmpty(books)}">
+        <td colspan="5">Записей пока нет</td>
+    </tr>
+    <tr th:each="b : ${books}">
+        <td th:text="${b.id}">1</td>
+        <td th:text="${b.name}">Name</td>
+        <td th:text="${b.author}">Author</td>
+        <td th:text="${b.isbn}">ISBN</td>
+        <td>
+            <a class="button" th:href="@{'/books/' + ${b.id}}">Edit</a>
+            <form th:action="@{'/books/' + ${b.id} + '/delete'}" method="post" style="display:inline;">
+                <button type="submit" onclick="return confirm('Удалить книгу?')">Delete</button>
+            </form>
+        </td>
+
+    </tr>
+</table>
+
+<h3>Добавить книгу</h3>
+<form method="post" action="/books">
+    <div class="row">
+        <label style="width:130px;">Наименование</label>
+        <input name="name" placeholder="Название" required/>
+    </div>
+    <div class="row">
+        <label style="width:130px;">Автор</label>
+        <input name="author" placeholder="Автор" required/>
+    </div>
+    <div class="row">
+        <label style="width:130px;">ISBN</label>
+        <input name="isbn" placeholder="978..." required/>
+    </div>
+    <button type="submit">Сохранить</button>
+</form>
+</body>
+</html>

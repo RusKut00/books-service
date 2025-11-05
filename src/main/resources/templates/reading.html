@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Выдача книг</title>
+    <style>
+        body{font-family:Arial,Helvetica,sans-serif;max-width:900px;margin:24px auto}
+        table{border-collapse:collapse;width:100%} th,td{border:1px solid #ddd;padding:8px}
+        th{background:#f2f2f2;text-align:left}
+        .row{display:flex;gap:12px;align-items:center;margin:8px 0}
+        a.button,button{padding:6px 10px;border:1px solid #888;background:#fafafa;cursor:pointer}
+        nav a{margin-right:10px}
+    </style>
+</head>
+<body>
+<nav>
+    <a href="/books">Книги</a>
+    <a href="/clients">Клиенты</a>
+    <a href="/reading">Выдача</a>
+</nav>
+
+<h2>Выдать книгу</h2>
+<form method="post" action="/reading" class="row">
+    <div>
+        <label>Клиент</label><br/>
+        <select name="clientId" required>
+            <option value="" disabled selected>Выберите клиента</option>
+            <option th:each="c : ${clients}" th:value="${c.id}" th:text="${c.fullName}"></option>
+        </select>
+    </div>
+    <div>
+        <label>Книга</label><br/>
+        <select name="bookId" required>
+            <option value="" disabled selected>Выберите книгу</option>
+            <option th:each="b : ${books}" th:value="${b.id}" th:text="${b.name}"></option>
+        </select>
+    </div>
+    <div style="align-self:flex-end;">
+        <button type="submit">Выдать</button>
+    </div>
+</form>
+
+<h3>Текущие чтения</h3>
+<table>
+    <tr>
+        <th>Клиент</th><th>Книга</th><th>Дата выдачи</th>
+    </tr>
+    <tr th:if="${#lists.isEmpty(readings)}">
+        <td colspan="3">Записей пока нет</td>
+    </tr>
+    <tr th:each="r : ${readings}">
+        <td th:text="${r.client.fullName}">ФИО</td>
+        <td th:text="${r.book.name}">Название</td>
+        <td th:text="${r.startDate}">2025-01-01T12:00</td>
+        <td>
+            <form th:action="@{'/reading/' + ${r.id} + '/delete'}" method="post" style="display:inline;">
+                <button type="submit" onclick="return confirm('Удалить запись о выдаче?')">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<p>REST по ТЗ: <a href="/api/readings">/api/readings</a></p>
+</body>
+</html>
